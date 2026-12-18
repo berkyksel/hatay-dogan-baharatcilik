@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { ApiRequestError, getProduct } from "@/lib/api-client";
 import { formatPrice } from "@/lib/format";
 import type { Product } from "@/lib/types";
-import { AddToCartButton } from "@/components/add-to-cart-button";
 import { ApiError } from "@/components/api-error";
 
 export const dynamic = "force-dynamic";
@@ -45,7 +44,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {product.compareAtPrice && <span className="text-ink/45 line-through">{formatPrice(product.compareAtPrice)}</span>}
         </div>
         <p className="mt-2 text-sm text-ink/55">{product.stock > 0 ? `Stokta · ${product.stock} adet` : "Şu anda stokta yok"}</p>
-        <AddToCartButton product={product} />
         <div className="mt-8 border-t border-ink/10 pt-5 text-sm leading-6 text-ink/55">
           <p>✓ Özenle seçilmiş içerik</p><p>✓ Tazeliği koruyan ambalaj</p><p>✓ 750 TL üzeri ücretsiz kargo</p>
         </div>

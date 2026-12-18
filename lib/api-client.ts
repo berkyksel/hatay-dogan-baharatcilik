@@ -1,5 +1,5 @@
 import { products as localProducts } from "@/lib/catalog";
-import type { CreateOrderInput, Order, Product } from "@/lib/types";
+import type { Product } from "@/lib/types";
 
 export class ApiRequestError extends Error {
   constructor(message: string, public readonly status: number) {
@@ -38,10 +38,3 @@ export async function getProduct(slug: string, baseUrl?: string): Promise<Produc
   return product;
 }
 
-/** Tarayıcıdan çağrılır: harici API yoksa uygulamanın kendi /api/orders uç noktasına gönderir. */
-export async function createOrder(input: CreateOrderInput, baseUrl?: string): Promise<Order> {
-  return request<Order>(`${baseUrl ?? ""}${baseUrl ? "/orders" : "/api/orders"}`, {
-    method: "POST",
-    body: JSON.stringify(input)
-  });
-}

@@ -7,6 +7,3 @@ const formatter = new Intl.NumberFormat("tr-TR", {
 export function formatPrice(value: number) {
   return formatter.format(value);
 }
-
-export const FREE_SHIPPING_THRESHOLD = 750;
-export const SHIPPING_FEE = 79.9;
