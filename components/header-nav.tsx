@@ -38,8 +38,12 @@ export function HeaderNav({ category }: { category: string | null }) {
         </Link>
       </div>
 
-      <Link href="/#hikayemiz" className={cx(baseLink, idleLink)}>
+      <Link href="/hikayemiz" aria-current={pathname === "/hikayemiz" ? "page" : undefined} className={cx(baseLink, pathname === "/hikayemiz" ? activeLink : idleLink)}>
         Hikâyemiz
+      </Link>
+
+      <Link href="/iletisim" aria-current={pathname === "/iletisim" ? "page" : undefined} className={cx(baseLink, pathname === "/iletisim" ? activeLink : idleLink)}>
+        İletişim
       </Link>
     </nav>
   );

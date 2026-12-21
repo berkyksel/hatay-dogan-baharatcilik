@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
+import { WhatsAppButton } from "@/components/whatsapp-button";
+import { contact, phoneHref } from "@/lib/contact";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +11,7 @@ export const metadata: Metadata = {
     default: "Hatay Doğan Gıda | Antakya'nın baharatı kapınıza",
     template: "%s | Hatay Doğan Gıda"
   },
-  description: "Hatay pul biberi, zahter, sumak, isot ve daha fazlası. Antakya'dan özenle seçilmiş baharatlar, karışımlar ve bitki çayları."
+  description: "Hatay pul biberi, zahter, sumak, isot ve daha fazlası. Antakya'dan özenle seçilmiş salçalar, zeytinyağları, baharatlar, çaylar ve daha fazlası."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -34,22 +36,30 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   750 TL ve üzeri siparişlerde kargo bizden
                 </p>
               </div>
-              <nav aria-label="Alışveriş">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Alışveriş</h2>
-                <ul className="mt-4 space-y-3 text-sm text-white/75">
-                  <li><Link href="/urunler" className="transition hover:text-white">Tüm ürünler</Link></li>
-                  <li><Link href="/urunler?category=baharatlar" className="transition hover:text-white">Baharatlar</Link></li>
-                  <li><Link href="/urunler?category=karisimlar" className="transition hover:text-white">Karışımlar</Link></li>
-                  <li><Link href="/urunler?category=bitki-caylari" className="transition hover:text-white">Bitki çayları</Link></li>
-                </ul>
-              </nav>
-              <nav aria-label="Hatay Doğan Gıda">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Hatay Doğan Gıda</h2>
+              <nav aria-label="Site sayfaları">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Sayfalar</h2>
                 <ul className="mt-4 space-y-3 text-sm text-white/75">
                   <li><Link href="/" className="transition hover:text-white">Ana sayfa</Link></li>
-                  <li><Link href="/#hikayemiz" className="transition hover:text-white">Hikâyemiz</Link></li>
+                  <li><Link href="/urunler" className="transition hover:text-white">Ürünler</Link></li>
+                  <li><Link href="/hikayemiz" className="transition hover:text-white">Hikâyemiz</Link></li>
+                  <li><Link href="/iletisim" className="transition hover:text-white">İletişim</Link></li>
                 </ul>
               </nav>
+              <div>
+                <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Hatay Doğan Gıda</h2>
+                <ul className="mt-4 space-y-3 text-sm text-white/75">
+                  <li>
+                    <address className="not-italic">
+                      {contact.address.map((line) => (
+                        <span key={line} className="block">{line}</span>
+                      ))}
+                    </address>
+                  </li>
+                  <li><a href={`tel:${phoneHref(contact.phone)}`} className="transition hover:text-white">{contact.phone}</a></li>
+                  <li><a href={`mailto:${contact.email}`} className="break-all transition hover:text-white">{contact.email}</a></li>
+                  <li className="text-white/55">{contact.hours[0].days}, {contact.hours[0].time}</li>
+                </ul>
+              </div>
             </div>
             <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
               <p>© {new Date().getFullYear()} Hatay Doğan Gıda. Tüm hakları saklıdır.</p>
@@ -57,6 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
           </div>
         </footer>
+        <WhatsAppButton />
       </body>
     </html>
   );

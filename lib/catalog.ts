@@ -1,15 +1,15 @@
+import { categories, type CategorySlug } from "./categories.ts";
 import type { Product } from "./types.ts";
 
-type CatalogEntry = Omit<Product, "id" | "imageUrl" | "category"> & {
+type CatalogEntry = Omit<Product, "id" | "imageUrl" | "category" | "categorySlug"> & {
+  categorySlug: CategorySlug;
   /** Ürün görselinde kullanılan baharat rengi */
   color: string;
 };
 
-const categoryNames: Record<string, string> = {
-  baharatlar: "Baharatlar",
-  karisimlar: "Karışımlar",
-  "bitki-caylari": "Bitki çayları"
-};
+const categoryNames: Record<string, string> = Object.fromEntries(
+  categories.map((category) => [category.slug, category.name])
+);
 
 const entries: CatalogEntry[] = [
   {
@@ -30,7 +30,7 @@ const entries: CatalogEntry[] = [
     name: "Hatay Zahteri",
     description:
       "Dağ kekiği, susam, sumak ve kimyonla hazırlanan geleneksel Antakya karışımı. Zeytinyağına bandırılan sıcak ekmekle kahvaltıların vazgeçilmezi.",
-    categorySlug: "karisimlar",
+    categorySlug: "baharatlar",
     weight: "200 g",
     price: 149.9,
     compareAtPrice: 169.9,
@@ -115,7 +115,7 @@ const entries: CatalogEntry[] = [
     name: "Yedi Tür Baharat",
     description:
       "Yenibahar, karabiber, tarçın, karanfil, kişniş, muskat ve zencefilin dengeli karışımı. Antakya mutfağının etli yemeklerinde kullanılır.",
-    categorySlug: "karisimlar",
+    categorySlug: "baharatlar",
     weight: "100 g",
     price: 134.9,
     stock: 26,
@@ -127,7 +127,7 @@ const entries: CatalogEntry[] = [
     name: "Köfte Baharatı",
     description:
       "Kimyon, pul biber, karabiber ve kekikle hazırlanmış ev usulü karışım. Izgara köfteden içli köfteye kadar.",
-    categorySlug: "karisimlar",
+    categorySlug: "baharatlar",
     weight: "150 g",
     price: 114.9,
     stock: 38,
@@ -139,7 +139,7 @@ const entries: CatalogEntry[] = [
     name: "Kısır & Salata Baharatı",
     description:
       "Sumak, nane, pul biber ve tuzun ferah karışımı. Kısır, gavurdağı ve yeşil salatalar için tek kaşık yeter.",
-    categorySlug: "karisimlar",
+    categorySlug: "baharatlar",
     weight: "150 g",
     price: 104.9,
     stock: 0,
@@ -151,7 +151,7 @@ const entries: CatalogEntry[] = [
     name: "Adaçayı",
     description:
       "Yamaçlardan toplanan yaprak adaçayı. Kış akşamlarında ısıtan, ferahlatıcı bir demlik için.",
-    categorySlug: "bitki-caylari",
+    categorySlug: "caylar",
     weight: "75 g",
     price: 99.9,
     stock: 40,
@@ -163,7 +163,7 @@ const entries: CatalogEntry[] = [
     name: "Ihlamur",
     description:
       "Çiçekleri ve yapraklarıyla birlikte kurutulmuş ıhlamur. Bal ve limonla yumuşak, kokulu bir çay.",
-    categorySlug: "bitki-caylari",
+    categorySlug: "caylar",
     weight: "50 g",
     price: 129.9,
     stock: 22,
@@ -175,7 +175,7 @@ const entries: CatalogEntry[] = [
     name: "Kuşburnu",
     description:
       "Çekirdeklerinden ayrılmış, iri parça kuşburnu. Mayhoş tadı ve koyu kırmızı rengiyle C vitamini deposu.",
-    categorySlug: "bitki-caylari",
+    categorySlug: "caylar",
     weight: "150 g",
     price: 109.9,
     stock: 33,

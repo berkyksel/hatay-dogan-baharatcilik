@@ -10,7 +10,7 @@ export function SiteHeader() {
         <Link href="/" aria-label="Hatay Doğan Gıda ana sayfa" className="flex items-center gap-3 text-ink">
           <Image src="/logo.png" alt="" width={56} height={56} priority className="h-14 w-14 mix-blend-multiply" />
           <span className="flex flex-col leading-none">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-olive">Hatay</span>
+            <span className="mt-1 font-serif text-2xl font-semibold tracking-tight">Hatay</span>
             <span className="mt-1 font-serif text-2xl font-semibold tracking-tight">Doğan <span className="text-clay">Gıda</span></span>
           </span>
         </Link>

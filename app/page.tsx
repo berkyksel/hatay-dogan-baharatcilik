@@ -60,32 +60,20 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-5 pt-16 md:px-8 md:pt-24">
         <p className="text-xs uppercase tracking-[0.2em] text-olive">Raflarımız</p>
         <h2 className="mt-2 font-serif text-3xl md:text-4xl">Ne arıyorsun?</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((category, index) => (
             <Link
               key={category.slug}
               href={`/urunler?category=${category.slug}`}
-              className={`group flex min-h-40 flex-col justify-between rounded-3xl p-6 transition hover:-translate-y-1 ${["bg-clay text-white", "bg-olive text-white", "bg-[#e6dcc4] text-ink"][index]}`}
+              className={`group flex min-h-40 flex-col justify-between rounded-3xl p-6 transition hover:-translate-y-1 ${index === 0 ? "sm:col-span-2" : ""} ${["bg-clay text-white", "bg-olive text-white", "bg-[#e6dcc4] text-ink"][index % 3]}`}
             >
               <span className="text-xs uppercase tracking-[0.2em] opacity-70">0{index + 1}</span>
-              <span className="flex items-end justify-between font-serif text-3xl">
+              <span className="flex items-end justify-between gap-3 font-serif text-2xl md:text-3xl">
                 {category.name}
                 <span aria-hidden className="text-xl transition group-hover:translate-x-1">→</span>
               </span>
             </Link>
           ))}
-        </div>
-      </section>
-
-      <section id="hikayemiz" className="mx-auto grid max-w-7xl gap-8 px-5 py-20 md:grid-cols-2 md:items-center md:px-8 md:py-28">
-        <div className="overflow-hidden rounded-3xl">
-          <div className="aspect-[5/3] bg-[url('https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=1100&q=85')] bg-cover bg-center" role="img" aria-label="Geleneksel baharat hazırlığı" />
-        </div>
-        <div className="md:pl-10">
-          <p className="text-xs uppercase tracking-[0.2em] text-olive">Hikâyemiz</p>
-          <h2 className="mt-3 font-serif text-4xl leading-tight">Uzun Çarşı'dan bir dükkân hikâyesi.</h2>
-          <p className="mt-5 max-w-lg leading-7 text-ink/65">Doğan ailesi olarak 1987'den beri Antakya'nın tarihi çarşısında baharat satıyoruz. Biberimizi Amik Ovası'ndaki üreticilerden, zahterimizi dağ köylerinden alıyor; siparişin geldiğinde taze çekip aroması kaçmadan paketliyoruz.</p>
-          <Link href="/urunler" className="mt-7 inline-block border-b border-clay pb-1 text-sm font-medium text-clay">Ürünlerimizi tanı <span aria-hidden>→</span></Link>
         </div>
       </section>
     </>
