@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { HeaderNav, HeaderNavWithCategory } from "@/components/header-nav";
@@ -5,10 +6,13 @@ import { HeaderNav, HeaderNavWithCategory } from "@/components/header-nav";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-ink/10 bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-3 px-5 py-4 md:px-8">
-        <Link href="/" className="flex flex-col leading-none text-ink">
-          <span className="font-serif text-2xl font-semibold tracking-tight">Doğan <span className="text-clay">Baharat</span></span>
-          <span className="mt-1 text-[10px] uppercase tracking-[0.28em] text-olive">Hatay · 1987</span>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-3 px-5 py-3 md:px-8">
+        <Link href="/" aria-label="Hatay Doğan Gıda ana sayfa" className="flex items-center gap-3 text-ink">
+          <Image src="/logo.png" alt="" width={56} height={56} priority className="h-14 w-14 mix-blend-multiply" />
+          <span className="flex flex-col leading-none">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-olive">Hatay</span>
+            <span className="mt-1 font-serif text-2xl font-semibold tracking-tight">Doğan <span className="text-clay">Gıda</span></span>
+          </span>
         </Link>
         {/* Aktif kategori URL'deki ?category= parametresinden okunur; useSearchParams Suspense içinde olmalı. */}
         <Suspense fallback={<HeaderNav category={null} />}>

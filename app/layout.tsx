@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Hatay Doğan Baharatçılık | Antakya'nın baharatı kapınıza",
-    template: "%s | Hatay Doğan Baharatçılık"
+    default: "Hatay Doğan Gıda | Antakya'nın baharatı kapınıza",
+    template: "%s | Hatay Doğan Gıda"
   },
   description: "Hatay pul biberi, zahter, sumak, isot ve daha fazlası. Antakya'dan özenle seçilmiş baharatlar, karışımlar ve bitki çayları."
 };
@@ -24,8 +25,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-10 md:grid-cols-[1.4fr_0.8fr_0.8fr] md:gap-16">
               <div>
-                <Link href="/" className="font-serif text-3xl font-semibold tracking-tight">
-                  Doğan <span className="text-clay">Baharat</span>
+                <Link href="/" className="flex items-center gap-4">
+                  <Image src="/logo.png" alt="" width={72} height={72} className="h-[72px] w-[72px] rounded-2xl bg-[#fcf4ef] p-1" />
+                  <span className="font-serif text-3xl font-semibold tracking-tight">Hatay Doğan <span className="text-clay">Gıda</span></span>
                 </Link>
                 <p className="mt-3 max-w-sm text-sm leading-6 text-white/60">Antakya Uzun Çarşı'dan sofranıza; 1987'den beri aynı özen, aynı lezzet.</p>
                 <p className="mt-6 inline-flex rounded-full border border-white/15 px-4 py-2 text-xs text-white/75">
@@ -41,8 +43,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   <li><Link href="/urunler?category=bitki-caylari" className="transition hover:text-white">Bitki çayları</Link></li>
                 </ul>
               </nav>
-              <nav aria-label="Doğan Baharat">
-                <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Doğan Baharat</h2>
+              <nav aria-label="Hatay Doğan Gıda">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Hatay Doğan Gıda</h2>
                 <ul className="mt-4 space-y-3 text-sm text-white/75">
                   <li><Link href="/" className="transition hover:text-white">Ana sayfa</Link></li>
                   <li><Link href="/#hikayemiz" className="transition hover:text-white">Hikâyemiz</Link></li>
@@ -50,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </nav>
             </div>
             <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
-              <p>© {new Date().getFullYear()} Hatay Doğan Baharatçılık. Tüm hakları saklıdır.</p>
+              <p>© {new Date().getFullYear()} Hatay Doğan Gıda. Tüm hakları saklıdır.</p>
               <p>Antakya, Hatay · Afiyet olsun.</p>
             </div>
           </div>

@@ -59,7 +59,7 @@ for (const product of products) {
   <path d="M265 160 L285 130 L515 130 L535 160 Z" fill="#a07c52"/>
   <rect x="270" y="330" width="260" height="250" rx="14" fill="#f7f4ec"/>
   <rect x="285" y="345" width="230" height="220" rx="8" fill="none" stroke="${color}" stroke-width="2" opacity="0.5"/>
-  <text x="400" y="385" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="5" fill="${shade(color, -0.05)}">DOĞAN BAHARAT</text>
+  <text x="400" y="385" text-anchor="middle" font-family="Georgia, serif" font-size="18" letter-spacing="4" fill="${shade(color, -0.05)}">HATAY DOĞAN GIDA</text>
   ${lines.map((line, i) => `<text x="400" y="${(lines.length === 1 ? 465 : 445) + i * 44}" text-anchor="middle" font-family="Georgia, serif" font-size="${line.length > 12 ? 32 : 38}" font-weight="bold" fill="#24251d">${escape(line)}</text>`).join("\n  ")}
   <text x="400" y="540" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" letter-spacing="3" fill="#5f6841">HATAY · ${escape(product.weight.toUpperCase())}</text>
   <path d="M170 800 Q400 560 630 800 Z" fill="url(#mound)"/>

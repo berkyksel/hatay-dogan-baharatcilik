@@ -1,4 +1,4 @@
-# Hatay Doğan Baharatçılık
+# Hatay Doğan Gıda
 
 Next.js 16 (App Router) + Tailwind CSS ile yazılmış baharat e-ticaret sitesi.
 
