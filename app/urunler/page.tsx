@@ -31,7 +31,7 @@ export default async function ProductsPage({
   if (query) {
     const normalizedQuery = query.toLocaleLowerCase("tr");
     products = products.filter((product) =>
-      [product.name, product.description, product.category, product.weight]
+      [product.name, product.description, product.category]
         .some((value) => value.toLocaleLowerCase("tr").includes(normalizedQuery))
     );
   }

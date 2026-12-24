@@ -36,7 +36,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
       <div className="flex flex-col justify-center">
         <Link href="/urunler" className="mb-8 text-sm text-ink/55 hover:text-ink">← Ürünlere dön</Link>
-        <p className="text-xs uppercase tracking-[0.18em] text-olive">{product.category} · {product.weight}</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-olive">{product.category}</p>
         <h1 className="mt-3 font-serif text-4xl md:text-5xl">{product.name}</h1>
         <p className="mt-6 leading-7 text-ink/65">{product.description}</p>
         <div className="mt-7 flex items-center gap-3">
@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
         <p className="mt-2 text-sm text-ink/55">{product.stock > 0 ? `Stokta · ${product.stock} adet` : "Şu anda stokta yok"}</p>
         <div className="mt-8 border-t border-ink/10 pt-5 text-sm leading-6 text-ink/55">
-          <p>✓ Özenle seçilmiş içerik</p><p>✓ Tazeliği koruyan ambalaj</p><p>✓ 750 TL üzeri ücretsiz kargo</p>
+          <p>✓ Özenle seçilmiş içerik</p><p>✓ Tazeliği koruyan ambalaj</p><p>✓ Türkiye'nin her yerine kargo imkânı</p>
         </div>
       </div>
     </section>

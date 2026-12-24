@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
+import { SocialLinks } from "@/components/social-links";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { contact, phoneHref } from "@/lib/contact";
 import "./globals.css";
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="tr">
       <body>
         <div className="bg-ink px-4 py-2 text-center text-xs tracking-wide text-white">
-          750 TL ve üzeri siparişlerde kargo bizden
+          Türkiye'nin her yerine kargo imkânı
         </div>
         <SiteHeader />
         <main>{children}</main>
@@ -33,8 +34,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 </Link>
                 <p className="mt-3 max-w-sm text-sm leading-6 text-white/60">Antakya Uzun Çarşı'dan sofranıza; 1987'den beri aynı özen, aynı lezzet.</p>
                 <p className="mt-6 inline-flex rounded-full border border-white/15 px-4 py-2 text-xs text-white/75">
-                  750 TL ve üzeri siparişlerde kargo bizden
+                  Türkiye'nin her yerine kargo imkânı
                 </p>
+                <SocialLinks />
               </div>
               <nav aria-label="Site sayfaları">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Sayfalar</h2>

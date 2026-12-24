@@ -12,6 +12,12 @@ export const contact = {
   ]
 } as const;
 
+/** Sosyal medya hesapları. `url` boş bırakılan hesap sitede gösterilmez. */
+export const socialAccounts: { name: string; url: string }[] = [
+  { name: "Facebook", url: "https://www.facebook.com/doganbaharat" },
+  { name: "Instagram", url: "https://www.instagram.com/doganbaharatcilik/" }
+];
+
 /** "+90 326 000 00 00" → "+903260000000" (tel: / wa.me bağlantıları için) */
 export function phoneHref(phone: string) {
   return phone.replace(/[^\d+]/g, "");

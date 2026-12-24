@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { contact, phoneHref, whatsappNumber } from "@/lib/contact";
+import { contact, phoneHref, socialAccounts, whatsappNumber } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -12,6 +12,7 @@ const label = "text-xs uppercase tracking-[0.2em] text-olive";
 
 export default function ContactPage() {
   const waNumber = whatsappNumber(contact.whatsapp);
+  const socials = socialAccounts.filter((account) => account.url);
 
   return (
     <section className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
@@ -57,7 +58,22 @@ export default function ContactPage() {
           <p className="mt-4 text-sm leading-6 text-ink/60">E-postalarınıza genellikle aynı iş günü içinde dönüş yapıyoruz.</p>
         </div>
 
-        <div className={`${card} md:col-span-2 lg:col-span-3 lg:flex lg:items-center lg:justify-between lg:gap-10`}>
+        {socials.length > 0 && (
+          <div className={card}>
+            <h2 className={label}>Sosyal medya</h2>
+            <ul className="mt-4 space-y-3">
+              {socials.map((account) => (
+                <li key={account.name}>
+                  <a href={account.url} target="_blank" rel="noopener noreferrer" className="font-serif text-2xl transition hover:text-clay">
+                    {account.name} <span aria-hidden className="text-base">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className={`${card} md:col-span-2 ${socials.length > 0 ? "lg:col-span-2" : "lg:col-span-3"} lg:flex lg:items-center lg:justify-between lg:gap-10`}>
           <div>
             <h2 className={label}>Çalışma saatleri</h2>
             <dl className="mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-[auto_auto]">

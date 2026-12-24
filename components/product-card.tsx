@@ -19,7 +19,7 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
       <div className="pt-4">
         <div>
-          <p className="text-xs uppercase tracking-[0.12em] text-olive">{product.category} · {product.weight}</p>
+          <p className="text-xs uppercase tracking-[0.12em] text-olive">{product.category}</p>
           <Link href={`/urunler/${product.slug}`} className="mt-1 block font-medium hover:text-clay">{product.name}</Link>
           <div className="mt-2 flex items-center gap-2">
             <span className="font-semibold">{formatPrice(product.price)}</span>

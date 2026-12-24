@@ -5,7 +5,6 @@ export type Product = {
   description: string;
   category: string;
   categorySlug: string;
-  weight: string;
   price: number;
   compareAtPrice?: number;
   stock: number;
