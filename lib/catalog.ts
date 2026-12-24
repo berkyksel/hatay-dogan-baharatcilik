@@ -3,8 +3,6 @@ import type { Product } from "./types.ts";
 
 type CatalogEntry = Omit<Product, "id" | "imageUrl" | "category" | "categorySlug"> & {
   categorySlug: CategorySlug;
-  /** Ürün görselinde kullanılan baharat rengi */
-  color: string;
 };
 
 const categoryNames: Record<string, string> = Object.fromEntries(
@@ -21,8 +19,7 @@ const entries: CatalogEntry[] = [
     weight: "1 kg",
     price: 219.9,
     stock: 40,
-    featured: false,
-    color: "#b52a1c"
+    featured: false
   },
   {
     slug: "biber-salcasi",
@@ -33,8 +30,7 @@ const entries: CatalogEntry[] = [
     weight: "1 kg",
     price: 249.9,
     stock: 40,
-    featured: true,
-    color: "#9e2417"
+    featured: true
   },
   {
     slug: "zeytinyagi",
@@ -45,8 +41,7 @@ const entries: CatalogEntry[] = [
     weight: "1 L",
     price: 599.9,
     stock: 30,
-    featured: true,
-    color: "#8c8a2a"
+    featured: true
   },
   {
     slug: "cekirdeksiz-yesil-zeytin",
@@ -57,8 +52,7 @@ const entries: CatalogEntry[] = [
     weight: "1 kg",
     price: 289.9,
     stock: 30,
-    featured: false,
-    color: "#6f7d2c"
+    featured: false
   },
   {
     slug: "halhali-yesil-zeytin",
@@ -69,8 +63,7 @@ const entries: CatalogEntry[] = [
     weight: "1 kg",
     price: 269.9,
     stock: 30,
-    featured: false,
-    color: "#5d6b26"
+    featured: false
   },
   {
     slug: "siyah-zeytin",
@@ -81,8 +74,7 @@ const entries: CatalogEntry[] = [
     weight: "1 kg",
     price: 259.9,
     stock: 30,
-    featured: false,
-    color: "#2e2a26"
+    featured: false
   },
   {
     slug: "hakiki-nar-eksisi",
@@ -93,8 +85,7 @@ const entries: CatalogEntry[] = [
     weight: "500 ml",
     price: 229.9,
     stock: 35,
-    featured: true,
-    color: "#5c1420"
+    featured: true
   },
   {
     slug: "salamura-zeytinyagli-kekik",
@@ -105,8 +96,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 199.9,
     stock: 25,
-    featured: false,
-    color: "#4f6b3a"
+    featured: false
   },
   {
     slug: "tahin",
@@ -117,8 +107,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 179.9,
     stock: 40,
-    featured: false,
-    color: "#c79a5b"
+    featured: false
   },
   {
     slug: "sumak",
@@ -129,8 +118,7 @@ const entries: CatalogEntry[] = [
     weight: "250 g",
     price: 129.9,
     stock: 50,
-    featured: false,
-    color: "#7a1f2b"
+    featured: false
   },
   {
     slug: "isot-biberi",
@@ -141,8 +129,7 @@ const entries: CatalogEntry[] = [
     weight: "250 g",
     price: 199.9,
     stock: 28,
-    featured: true,
-    color: "#3d1512"
+    featured: true
   },
   {
     slug: "cok-aci-pul-biber-samandag",
@@ -153,8 +140,7 @@ const entries: CatalogEntry[] = [
     weight: "250 g",
     price: 189.9,
     stock: 42,
-    featured: true,
-    color: "#b3261e"
+    featured: true
   },
   {
     slug: "koy-tereyagi",
@@ -165,8 +151,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 449.9,
     stock: 20,
-    featured: false,
-    color: "#e3b94a"
+    featured: false
   },
   {
     slug: "orgu-peyniri",
@@ -177,8 +162,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 259.9,
     stock: 20,
-    featured: false,
-    color: "#e8dcb8"
+    featured: false
   },
   {
     slug: "lavas-peyniri",
@@ -189,8 +173,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 249.9,
     stock: 20,
-    featured: false,
-    color: "#ebe0c0"
+    featured: false
   },
   {
     slug: "ip-peyniri",
@@ -201,8 +184,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 259.9,
     stock: 20,
-    featured: false,
-    color: "#e6d8ae"
+    featured: false
   },
   {
     slug: "corek-otlu-peynir",
@@ -213,8 +195,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 239.9,
     stock: 20,
-    featured: false,
-    color: "#cfc29a"
+    featured: false
   },
   {
     slug: "kizartmalik-peynir",
@@ -225,8 +206,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 239.9,
     stock: 20,
-    featured: false,
-    color: "#e2cf98"
+    featured: false
   },
   {
     slug: "dil-peyniri",
@@ -237,8 +217,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 249.9,
     stock: 20,
-    featured: false,
-    color: "#efe5c6"
+    featured: false
   },
   {
     slug: "tuzlu-yogurt",
@@ -249,8 +228,7 @@ const entries: CatalogEntry[] = [
     weight: "1 kg",
     price: 219.9,
     stock: 20,
-    featured: false,
-    color: "#f1ece0"
+    featured: false
   },
   {
     slug: "surk-peyniri-cokelek",
@@ -261,8 +239,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 229.9,
     stock: 20,
-    featured: true,
-    color: "#c0582f"
+    featured: true
   },
   {
     slug: "domates-kurusu",
@@ -273,8 +250,7 @@ const entries: CatalogEntry[] = [
     weight: "250 g",
     price: 149.9,
     stock: 30,
-    featured: false,
-    color: "#a3301f"
+    featured: false
   },
   {
     slug: "kuru-biber",
@@ -285,8 +261,7 @@ const entries: CatalogEntry[] = [
     weight: "250 g",
     price: 169.9,
     stock: 30,
-    featured: false,
-    color: "#8e1f16"
+    featured: false
   },
   {
     slug: "patlican-kurusu",
@@ -297,8 +272,7 @@ const entries: CatalogEntry[] = [
     weight: "1 bağ / 50 adet",
     price: 179.9,
     stock: 25,
-    featured: false,
-    color: "#4a2a3d"
+    featured: false
   },
   {
     slug: "cevizli-kombe",
@@ -309,8 +283,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 219.9,
     stock: 20,
-    featured: true,
-    color: "#a5713d"
+    featured: true
   },
   {
     slug: "hurmali-kombe",
@@ -321,8 +294,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 209.9,
     stock: 20,
-    featured: false,
-    color: "#7b4a2a"
+    featured: false
   },
   {
     slug: "sade-kombe",
@@ -333,8 +305,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 179.9,
     stock: 20,
-    featured: false,
-    color: "#c08b4e"
+    featured: false
   },
   {
     slug: "hatay-kulcesi",
@@ -345,8 +316,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 199.9,
     stock: 20,
-    featured: false,
-    color: "#c99a52"
+    featured: false
   },
   {
     slug: "ozel-karisim-biberli-ekmek",
@@ -357,8 +327,7 @@ const entries: CatalogEntry[] = [
     weight: "1 adet",
     price: 89.9,
     stock: 25,
-    featured: false,
-    color: "#b5482a"
+    featured: false
   },
   {
     slug: "ceviz-receli",
@@ -369,8 +338,7 @@ const entries: CatalogEntry[] = [
     weight: "450 g",
     price: 289.9,
     stock: 20,
-    featured: false,
-    color: "#3b2418"
+    featured: false
   },
   {
     slug: "turunc-receli",
@@ -381,8 +349,7 @@ const entries: CatalogEntry[] = [
     weight: "450 g",
     price: 199.9,
     stock: 20,
-    featured: false,
-    color: "#d8892a"
+    featured: false
   },
   {
     slug: "kabak-tatlisi",
@@ -393,8 +360,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 189.9,
     stock: 20,
-    featured: false,
-    color: "#d9792b"
+    featured: false
   },
   {
     slug: "cevizli-pekmezli-sucuk",
@@ -405,8 +371,7 @@ const entries: CatalogEntry[] = [
     weight: "500 g",
     price: 329.9,
     stock: 20,
-    featured: true,
-    color: "#5a2a1e"
+    featured: true
   },
   {
     slug: "sivi-uzum-pekmezi",
@@ -417,8 +382,7 @@ const entries: CatalogEntry[] = [
     weight: "1 kg",
     price: 229.9,
     stock: 30,
-    featured: false,
-    color: "#3a1a1c"
+    featured: false
   },
   {
     slug: "harnup-pekmezi",
@@ -429,19 +393,20 @@ const entries: CatalogEntry[] = [
     weight: "1 kg",
     price: 239.9,
     stock: 30,
-    featured: false,
-    color: "#4a2a1a"
+    featured: false
   }
 ];
 
-export const products: Product[] = entries.map(({ color: _color, ...entry }, index) => ({
+/** Fotoğrafı JPG dışında bir formatta olan ürünler; diğerleri `.jpg`. */
+const imageExtensions: Record<string, string> = {
+  "dil-peyniri": "png",
+  "lavas-peyniri": "png",
+  "kizartmalik-peynir": "webp"
+};
+
+export const products: Product[] = entries.map((entry, index) => ({
   ...entry,
   id: `p${String(index + 1).padStart(3, "0")}`,
   category: categoryNames[entry.categorySlug],
-  imageUrl: `/urunler/${entry.slug}.svg`
+  imageUrl: `/urunler/${entry.slug}.${imageExtensions[entry.slug] ?? "jpg"}`
 }));
-
-/** Görsel üretimi için slug → renk eşlemesi */
-export const productColors: Record<string, string> = Object.fromEntries(
-  entries.map((entry) => [entry.slug, entry.color])
-);

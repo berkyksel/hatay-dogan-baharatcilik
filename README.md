@@ -17,7 +17,7 @@ npm run build    # üretim derlemesi
 - `lib/catalog.ts` — ürün listesi (fiyat, stok, açıklama burada düzenlenir)
 - `lib/orders.ts` — sipariş doğrulama ve bellek içi depo (sunucu yeniden başlayınca sıfırlanır)
 - `components/` — sepet (localStorage), ürün kartı, başlık vb.
-- `public/urunler/*.svg` — ürün görselleri; katalog değişince `npm run images` ile yeniden üretilir
+- `public/urunler/<slug>.jpg` — ürün fotoğrafları (JPG dışındakiler `lib/catalog.ts` içindeki `imageExtensions`'ta)
 
 `NEXT_PUBLIC_API_URL` tanımlanırsa ürünler ve siparişler o harici API'den okunur/gönderilir.
 
