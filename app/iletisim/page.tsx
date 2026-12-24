@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { contact, phoneHref } from "@/lib/contact";
+import { contact, phoneHref, whatsappNumber } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "İletişim",
@@ -11,7 +11,7 @@ const card = "rounded-3xl bg-white p-6 shadow-soft md:p-8";
 const label = "text-xs uppercase tracking-[0.2em] text-olive";
 
 export default function ContactPage() {
-  const whatsappNumber = phoneHref(contact.whatsapp).replace("+", "");
+  const waNumber = whatsappNumber(contact.whatsapp);
 
   return (
     <section className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
@@ -46,7 +46,7 @@ export default function ContactPage() {
             </li>
             <li>
               <span className="block text-sm text-ink/55">WhatsApp</span>
-              <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noopener noreferrer" className="font-serif text-2xl transition hover:text-clay">{contact.whatsapp}</a>
+              <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noopener noreferrer" className="font-serif text-2xl transition hover:text-clay">{contact.whatsapp}</a>
             </li>
           </ul>
         </div>

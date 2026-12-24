@@ -48,6 +48,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <div>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">Hatay Doğan Gıda</h2>
                 <ul className="mt-4 space-y-3 text-sm text-white/75">
+                  <li><a href={`tel:${phoneHref(contact.phone)}`} className="transition hover:text-white">{contact.phone}</a></li>
+                  <li><a href={`mailto:${contact.email}`} className="break-all transition hover:text-white">{contact.email}</a></li>
                   <li>
                     <address className="not-italic">
                       {contact.address.map((line) => (
@@ -55,9 +57,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                       ))}
                     </address>
                   </li>
-                  <li><a href={`tel:${phoneHref(contact.phone)}`} className="transition hover:text-white">{contact.phone}</a></li>
-                  <li><a href={`mailto:${contact.email}`} className="break-all transition hover:text-white">{contact.email}</a></li>
-                  <li className="text-white/55">{contact.hours[0].days}, {contact.hours[0].time}</li>
                 </ul>
               </div>
             </div>

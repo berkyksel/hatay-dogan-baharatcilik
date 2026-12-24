@@ -13,41 +13,123 @@ const categoryNames: Record<string, string> = Object.fromEntries(
 
 const entries: CatalogEntry[] = [
   {
-    slug: "hatay-pul-biberi",
-    name: "Hatay Pul Biberi",
+    slug: "domates-salcasi",
+    name: "Domates Salçası",
     description:
-      "Amik Ovası'nda yetişen biberlerden, güneşte kurutulup taş değirmende iri çekilir. Hafif yağlı dokusu ve dengeli acısıyla kebaptan kahvaltıya her sofraya yakışır.",
-    categorySlug: "baharatlar",
-    weight: "250 g",
-    price: 189.9,
-    compareAtPrice: 219.9,
-    stock: 42,
-    featured: true,
-    color: "#b3261e"
+      "Güneşte kıvamına getirilmiş, katkısız ev usulü domates salçası. Yemeklere koyu renk ve derin bir lezzet verir.",
+    categorySlug: "salcalar",
+    weight: "1 kg",
+    price: 219.9,
+    stock: 40,
+    featured: false,
+    color: "#b52a1c"
   },
   {
-    slug: "hatay-zahteri",
-    name: "Hatay Zahteri",
+    slug: "biber-salcasi",
+    name: "Biber Salçası (Acı - Tatlı)",
     description:
-      "Dağ kekiği, susam, sumak ve kimyonla hazırlanan geleneksel Antakya karışımı. Zeytinyağına bandırılan sıcak ekmekle kahvaltıların vazgeçilmezi.",
-    categorySlug: "baharatlar",
-    weight: "200 g",
-    price: 149.9,
-    compareAtPrice: 169.9,
+      "Hatay biberlerinden güneşte hazırlanan biber salçası. Acı ve tatlı seçenekleriyle kahvaltıdan yemeğe her sofraya.",
+    categorySlug: "salcalar",
+    weight: "1 kg",
+    price: 249.9,
+    stock: 40,
+    featured: true,
+    color: "#9e2417"
+  },
+  {
+    slug: "zeytinyagi",
+    name: "Zeytinyağı",
+    description:
+      "Hatay zeytinlerinden soğuk sıkım natürel zeytinyağı. Meyvemsi aroması ve hafif acımsı bitişiyle.",
+    categorySlug: "zeytin-ve-zeytinyaglari",
+    weight: "1 L",
+    price: 599.9,
+    stock: 30,
+    featured: true,
+    color: "#8c8a2a"
+  },
+  {
+    slug: "cekirdeksiz-yesil-zeytin",
+    name: "Çekirdeksiz Yeşil Zeytin",
+    description:
+      "Çekirdeği çıkarılmış, dolgun ve gevrek yeşil zeytin. Kahvaltıya ve salatalara hazır.",
+    categorySlug: "zeytin-ve-zeytinyaglari",
+    weight: "1 kg",
+    price: 289.9,
+    stock: 30,
+    featured: false,
+    color: "#6f7d2c"
+  },
+  {
+    slug: "halhali-yesil-zeytin",
+    name: "Halhalı Yeşil Zeytin",
+    description:
+      "Hatay'ın meşhur halhalı zeytini; kırılarak hazırlanan, kendine has acımsı tadıyla yöresel bir lezzet.",
+    categorySlug: "zeytin-ve-zeytinyaglari",
+    weight: "1 kg",
+    price: 269.9,
+    stock: 30,
+    featured: false,
+    color: "#5d6b26"
+  },
+  {
+    slug: "siyah-zeytin",
+    name: "Siyah Zeytin",
+    description:
+      "Dalında olgunlaşmış, doğal yöntemle tatlandırılmış siyah zeytin.",
+    categorySlug: "zeytin-ve-zeytinyaglari",
+    weight: "1 kg",
+    price: 259.9,
+    stock: 30,
+    featured: false,
+    color: "#2e2a26"
+  },
+  {
+    slug: "hakiki-nar-eksisi",
+    name: "Hakiki Nar Ekşisi",
+    description:
+      "Yalnızca nar suyunun kazanda kaynatılmasıyla elde edilen, şekersiz ve katkısız hakiki nar ekşisi.",
+    categorySlug: "soslar-ve-eksiler",
+    weight: "500 ml",
+    price: 229.9,
     stock: 35,
     featured: true,
-    color: "#6b7a3a"
+    color: "#5c1420"
   },
   {
-    slug: "eksi-sumak",
-    name: "Ekşi Sumak",
+    slug: "salamura-zeytinyagli-kekik",
+    name: "Salamura Zeytinyağlı Kekik",
+    description:
+      "Taze kekiğin salamura edilip zeytinyağıyla buluştuğu yöresel meze. Kahvaltıda ekmeğe sürülür.",
+    categorySlug: "soslar-ve-eksiler",
+    weight: "500 g",
+    price: 199.9,
+    stock: 25,
+    featured: false,
+    color: "#4f6b3a"
+  },
+  {
+    slug: "tahin",
+    name: "Tahin",
+    description:
+      "Kavrulmuş susamın taş değirmende çekilmesiyle hazırlanan akışkan tahin.",
+    categorySlug: "soslar-ve-eksiler",
+    weight: "500 g",
+    price: 179.9,
+    stock: 40,
+    featured: false,
+    color: "#c79a5b"
+  },
+  {
+    slug: "sumak",
+    name: "Sumak",
     description:
       "Tuzsuz, katkısız Hatay sumağı. Soğan salatasına, içli köfteye ve kısıra ferah bir ekşilik katar.",
     categorySlug: "baharatlar",
-    weight: "200 g",
+    weight: "250 g",
     price: 129.9,
     stock: 50,
-    featured: true,
+    featured: false,
     color: "#7a1f2b"
   },
   {
@@ -63,124 +145,292 @@ const entries: CatalogEntry[] = [
     color: "#3d1512"
   },
   {
-    slug: "tatli-toz-biber",
-    name: "Tatlı Toz Biber",
+    slug: "cok-aci-pul-biber-samandag",
+    name: "Çok Acı Pul Biber (Samandağ)",
     description:
-      "Acısız kırmızı biberden ince çekilmiş, canlı renkli toz biber. Yemeklere ve soslara renk ve hafif tatlılık verir.",
+      "Samandağ biberlerinden güneşte kurutulup iri çekilmiş, acıyı sevenler için gerçekten çok acı pul biber.",
     categorySlug: "baharatlar",
     weight: "250 g",
-    price: 139.9,
-    stock: 60,
-    featured: false,
-    color: "#d0421b"
+    price: 189.9,
+    stock: 42,
+    featured: true,
+    color: "#b3261e"
   },
   {
-    slug: "kimyon",
-    name: "Kimyon",
+    slug: "koy-tereyagi",
+    name: "Köy Tereyağı",
     description:
-      "Tane kimyonun taze çekilmişi. Köfte, kuru baklagil ve et yemeklerinde aromasını hemen belli eder.",
-    categorySlug: "baharatlar",
-    weight: "150 g",
-    price: 119.9,
-    stock: 44,
+      "Köy sütünün kaymağından yayıkta elde edilen, doğal sarı renkli tereyağı.",
+    categorySlug: "sut-urunleri",
+    weight: "500 g",
+    price: 449.9,
+    stock: 20,
     featured: false,
-    color: "#8a6a3b"
+    color: "#e3b94a"
   },
   {
-    slug: "tane-karabiber",
-    name: "Tane Karabiber",
+    slug: "orgu-peyniri",
+    name: "Örgü Peyniri",
     description:
-      "Değirmende taze çekmek için iri taneli siyah biber. Keskin ve odunsu aroması çekildiği anda ortaya çıkar.",
-    categorySlug: "baharatlar",
-    weight: "150 g",
-    price: 159.9,
-    stock: 31,
+      "Elde örülerek hazırlanan, lif lif ayrılan yöresel Hatay peyniri.",
+    categorySlug: "sut-urunleri",
+    weight: "500 g",
+    price: 259.9,
+    stock: 20,
     featured: false,
-    color: "#2b2723"
+    color: "#e8dcb8"
   },
   {
-    slug: "defne-yapragi",
-    name: "Defne Yaprağı",
+    slug: "lavas-peyniri",
+    name: "Lavaş Peyniri",
     description:
-      "Hatay dağlarından elle toplanmış, gölgede kurutulmuş defne yaprakları. Çorba, pilav ve haşlamalara hafif bir orman kokusu verir.",
-    categorySlug: "baharatlar",
-    weight: "50 g",
-    price: 69.9,
-    stock: 70,
+      "İnce açılarak katlanan, tuzu dengeli yumuşak yöresel peynir.",
+    categorySlug: "sut-urunleri",
+    weight: "500 g",
+    price: 249.9,
+    stock: 20,
     featured: false,
-    color: "#4f6b3a"
+    color: "#ebe0c0"
   },
   {
-    slug: "yedi-tur-baharat",
-    name: "Yedi Tür Baharat",
+    slug: "ip-peyniri",
+    name: "İp Peyniri",
     description:
-      "Yenibahar, karabiber, tarçın, karanfil, kişniş, muskat ve zencefilin dengeli karışımı. Antakya mutfağının etli yemeklerinde kullanılır.",
-    categorySlug: "baharatlar",
-    weight: "100 g",
-    price: 134.9,
-    stock: 26,
+      "İnce iplikler hâlinde çekilip örülen, çörek otuyla tatlandırılan peynir.",
+    categorySlug: "sut-urunleri",
+    weight: "500 g",
+    price: 259.9,
+    stock: 20,
     featured: false,
-    color: "#6e4527"
+    color: "#e6d8ae"
   },
   {
-    slug: "kofte-baharati",
-    name: "Köfte Baharatı",
+    slug: "corek-otlu-peynir",
+    name: "Çörek Otlu Peynir",
     description:
-      "Kimyon, pul biber, karabiber ve kekikle hazırlanmış ev usulü karışım. Izgara köfteden içli köfteye kadar.",
-    categorySlug: "baharatlar",
-    weight: "150 g",
-    price: 114.9,
-    stock: 38,
+      "Bol çörek otuyla hazırlanan, aromalı kahvaltılık peynir.",
+    categorySlug: "sut-urunleri",
+    weight: "500 g",
+    price: 239.9,
+    stock: 20,
     featured: false,
-    color: "#94502b"
+    color: "#cfc29a"
   },
   {
-    slug: "kisir-salata-baharati",
-    name: "Kısır & Salata Baharatı",
+    slug: "kizartmalik-peynir",
+    name: "Kızartmalık Peynir",
     description:
-      "Sumak, nane, pul biber ve tuzun ferah karışımı. Kısır, gavurdağı ve yeşil salatalar için tek kaşık yeter.",
-    categorySlug: "baharatlar",
-    weight: "150 g",
-    price: 104.9,
-    stock: 0,
+      "Tavada ve ızgarada erimeden kızaran, dışı çıtır içi yumuşak peynir.",
+    categorySlug: "sut-urunleri",
+    weight: "500 g",
+    price: 239.9,
+    stock: 20,
     featured: false,
-    color: "#9b3a2c"
+    color: "#e2cf98"
   },
   {
-    slug: "adacayi",
-    name: "Adaçayı",
+    slug: "dil-peyniri",
+    name: "Dil Peyniri",
     description:
-      "Yamaçlardan toplanan yaprak adaçayı. Kış akşamlarında ısıtan, ferahlatıcı bir demlik için.",
-    categorySlug: "caylar",
-    weight: "75 g",
-    price: 99.9,
-    stock: 40,
+      "Lif lif ayrılan, hafif tuzlu ve yumuşak dokulu dil peyniri.",
+    categorySlug: "sut-urunleri",
+    weight: "500 g",
+    price: 249.9,
+    stock: 20,
     featured: false,
-    color: "#7d8f74"
+    color: "#efe5c6"
   },
   {
-    slug: "ihlamur",
-    name: "Ihlamur",
+    slug: "tuzlu-yogurt",
+    name: "Tuzlu Yoğurt",
     description:
-      "Çiçekleri ve yapraklarıyla birlikte kurutulmuş ıhlamur. Bal ve limonla yumuşak, kokulu bir çay.",
-    categorySlug: "caylar",
-    weight: "50 g",
-    price: 129.9,
-    stock: 22,
+      "Süzülüp tuzlanarak uzun süre saklanabilen yoğun kıvamlı yöresel yoğurt.",
+    categorySlug: "sut-urunleri",
+    weight: "1 kg",
+    price: 219.9,
+    stock: 20,
     featured: false,
-    color: "#c2a65a"
+    color: "#f1ece0"
   },
   {
-    slug: "kusburnu",
-    name: "Kuşburnu",
+    slug: "surk-peyniri-cokelek",
+    name: "Sürk Peyniri (Çökelek)",
     description:
-      "Çekirdeklerinden ayrılmış, iri parça kuşburnu. Mayhoş tadı ve koyu kırmızı rengiyle C vitamini deposu.",
-    categorySlug: "caylar",
-    weight: "150 g",
-    price: 109.9,
-    stock: 33,
+      "Çökeleğin pul biber, kekik ve baharatlarla yoğrulup olgunlaştırıldığı Hatay'a özgü peynir.",
+    categorySlug: "sut-urunleri",
+    weight: "500 g",
+    price: 229.9,
+    stock: 20,
+    featured: true,
+    color: "#c0582f"
+  },
+  {
+    slug: "domates-kurusu",
+    name: "Domates Kurusu",
+    description:
+      "Güneşte kurutulmuş domates. Dolmaya, salataya ve mezelere yoğun bir tat katar.",
+    categorySlug: "kurutulmus-sebzeler",
+    weight: "250 g",
+    price: 149.9,
+    stock: 30,
     featured: false,
-    color: "#a8322b"
+    color: "#a3301f"
+  },
+  {
+    slug: "kuru-biber",
+    name: "Kuru Biber (Acı - Tatlı)",
+    description:
+      "Dolmalık ve yemeklik, ipe dizilip güneşte kurutulmuş biber. Acı ve tatlı seçenekleriyle.",
+    categorySlug: "kurutulmus-sebzeler",
+    weight: "250 g",
+    price: 169.9,
+    stock: 30,
+    featured: false,
+    color: "#8e1f16"
+  },
+  {
+    slug: "patlican-kurusu",
+    name: "Patlıcan Kurusu",
+    description:
+      "Oyulup ipe dizilerek güneşte kurutulmuş dolmalık patlıcan.",
+    categorySlug: "kurutulmus-sebzeler",
+    weight: "1 bağ / 50 adet",
+    price: 179.9,
+    stock: 25,
+    featured: false,
+    color: "#4a2a3d"
+  },
+  {
+    slug: "cevizli-kombe",
+    name: "Cevizli Kömbe",
+    description:
+      "Bol cevizli, mahlep ve baharatla kokulandırılmış geleneksel Hatay kömbesi.",
+    categorySlug: "yoresel-hamur-isleri",
+    weight: "500 g",
+    price: 219.9,
+    stock: 20,
+    featured: true,
+    color: "#a5713d"
+  },
+  {
+    slug: "hurmali-kombe",
+    name: "Hurmalı Kömbe",
+    description:
+      "Hurma içli, yumuşak dokulu bayram kömbesi.",
+    categorySlug: "yoresel-hamur-isleri",
+    weight: "500 g",
+    price: 209.9,
+    stock: 20,
+    featured: false,
+    color: "#7b4a2a"
+  },
+  {
+    slug: "sade-kombe",
+    name: "Sade Kömbe",
+    description:
+      "Mahlep ve çörek otu kokulu, çayın yanına sade kömbe.",
+    categorySlug: "yoresel-hamur-isleri",
+    weight: "500 g",
+    price: 179.9,
+    stock: 20,
+    featured: false,
+    color: "#c08b4e"
+  },
+  {
+    slug: "hatay-kulcesi",
+    name: "Hatay Külçesi (Yağlı Börek)",
+    description:
+      "Kat kat yağlı hamurdan hazırlanan, çıtır yöresel külçe.",
+    categorySlug: "yoresel-hamur-isleri",
+    weight: "500 g",
+    price: 199.9,
+    stock: 20,
+    featured: false,
+    color: "#c99a52"
+  },
+  {
+    slug: "ozel-karisim-biberli-ekmek",
+    name: "Özel Karışım Biberli Ekmek",
+    description:
+      "Biber salçası, soğan ve baharatlardan oluşan özel karışımla hazırlanan Antakya biberli ekmeği.",
+    categorySlug: "yoresel-hamur-isleri",
+    weight: "1 adet",
+    price: 89.9,
+    stock: 25,
+    featured: false,
+    color: "#b5482a"
+  },
+  {
+    slug: "ceviz-receli",
+    name: "Ceviz Reçeli",
+    description:
+      "Yeşil cevizden sabırla hazırlanan, koyu renkli geleneksel reçel.",
+    categorySlug: "recel-ve-yoresel-tatlilar",
+    weight: "450 g",
+    price: 289.9,
+    stock: 20,
+    featured: false,
+    color: "#3b2418"
+  },
+  {
+    slug: "turunc-receli",
+    name: "Turunç Reçeli",
+    description:
+      "Turunç kabuğundan hazırlanan, mayhoş ve kokulu reçel.",
+    categorySlug: "recel-ve-yoresel-tatlilar",
+    weight: "450 g",
+    price: 199.9,
+    stock: 20,
+    featured: false,
+    color: "#d8892a"
+  },
+  {
+    slug: "kabak-tatlisi",
+    name: "Kabak Tatlısı",
+    description:
+      "Kireçli suda bekletilerek hazırlanan, dışı çıtır içi yumuşak kabak tatlısı.",
+    categorySlug: "recel-ve-yoresel-tatlilar",
+    weight: "500 g",
+    price: 189.9,
+    stock: 20,
+    featured: false,
+    color: "#d9792b"
+  },
+  {
+    slug: "cevizli-pekmezli-sucuk",
+    name: "Bol Cevizli ve Pekmezli Sucuk",
+    description:
+      "İpe dizili cevizlerin pekmezli bulamaca batırılıp kurutulmasıyla yapılan geleneksel sucuk.",
+    categorySlug: "recel-ve-yoresel-tatlilar",
+    weight: "500 g",
+    price: 329.9,
+    stock: 20,
+    featured: true,
+    color: "#5a2a1e"
+  },
+  {
+    slug: "sivi-uzum-pekmezi",
+    name: "Sıvı Üzüm Pekmezi",
+    description:
+      "Üzüm şırasının kazanda kaynatılmasıyla elde edilen, şekersiz akışkan pekmez.",
+    categorySlug: "pekmezler",
+    weight: "1 kg",
+    price: 229.9,
+    stock: 30,
+    featured: false,
+    color: "#3a1a1c"
+  },
+  {
+    slug: "harnup-pekmezi",
+    name: "Keçiboynuzu (Harnup) Pekmezi",
+    description:
+      "Keçiboynuzundan elde edilen, şekersiz ve katkısız geleneksel harnup pekmezi.",
+    categorySlug: "pekmezler",
+    weight: "1 kg",
+    price: 239.9,
+    stock: 30,
+    featured: false,
+    color: "#4a2a1a"
   }
 ];
 

@@ -1,8 +1,8 @@
-import { contact, phoneHref } from "@/lib/contact";
+import { contact, whatsappNumber } from "@/lib/contact";
 
 /** Sayfanın sağ altında sabit duran WhatsApp sohbet butonu. */
 export function WhatsAppButton() {
-  const number = phoneHref(contact.whatsapp).replace("+", "");
+  const number = whatsappNumber(contact.whatsapp);
   const text = encodeURIComponent("Merhaba, ürünleriniz hakkında bilgi almak istiyorum.");
 
   return (

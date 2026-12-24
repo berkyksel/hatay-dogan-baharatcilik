@@ -1,20 +1,24 @@
 /**
  * İşletmenin iletişim bilgileri. İletişim sayfası ve alt bilgi buradan okur.
- * TODO: Telefon, WhatsApp ve e-posta yer tutucudur; gerçek bilgilerle değiştirin.
  */
 export const contact = {
-  address: ["Uzun Çarşı", "Antakya / Hatay"],
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Uzun+%C3%87ar%C5%9F%C4%B1+Antakya+Hatay",
-  phone: "+90 326 000 00 00",
-  whatsapp: "+90 500 000 00 00",
-  email: "info@hataydogangida.com",
+  address: ["Haraparası Mah. İzzet Güçlü Cad. No:1.1/Tic15 SP1 1.Blok", "Merkez Antakya / HATAY"],
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Harapara%C4%B1s%C4%B1+Mah.+%C4%B0zzet+G%C3%BC%C3%A7l%C3%BC+Cad.+Antakya+Hatay",
+  phone: "0536 263 96 23",
+  whatsapp: "0536 263 96 23",
+  email: "hataydogangida@gmail.com",
   hours: [
-    { days: "Pazartesi – Cumartesi", time: "08:30 – 19:00" },
-    { days: "Pazar", time: "Kapalı" }
+    { days: "Pazartesi – Pazar", time: "08:30 – 19:00" },
   ]
 } as const;
 
 /** "+90 326 000 00 00" → "+903260000000" (tel: / wa.me bağlantıları için) */
 export function phoneHref(phone: string) {
   return phone.replace(/[^\d+]/g, "");
+}
+
+/** "0536 263 96 23" → "905362639623" (wa.me ülke koduyla, başında + olmadan ister) */
+export function whatsappNumber(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  return digits.startsWith("0") ? `90${digits.slice(1)}` : digits;
 }
