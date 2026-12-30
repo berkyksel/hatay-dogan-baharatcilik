@@ -26,10 +26,14 @@ düzenlenir ve silinir. Kategoriler eklenir, yeniden adlandırılır ve silinir 
 
 1. `.env.example` içindeki `ADMIN_USERNAME`, `ADMIN_PASSWORD` ve `ADMIN_SESSION_SECRET` değerlerini `.env.local` dosyasında
    (canlıda barındırma hizmetinin ortam değişkenlerinde) tanımlayın. Şifreyi değiştirmek açık oturumları kapatır.
-2. Değişiklikler `data/` klasörüne yazılır (`DATA_DIR` ile değiştirilebilir). Bu klasör git'e girmez; yedeğini alın.
+2. Değişiklikler yerelde `data/` klasörüne yazılır (`DATA_DIR` ile değiştirilebilir). Bu klasör git'e girmez; yedeğini alın.
 
-> Sunucuda kalıcı disk gerekir. Vercel gibi sunucusuz ortamlarda dosyalar kalıcı olmadığından panel kayıt yapamaz;
-> orada `lib/store.ts` ve `lib/uploads.ts` bir veritabanı/dosya depolama hizmetine bağlanmalıdır.
+### Vercel
+
+1. Projeyi GitHub deposundan içe aktarın ve üç `ADMIN_*` değerini ortam değişkenlerine ekleyin.
+2. Projenin **Storage** sekmesinden **özel (Private)** bir Blob deposu oluşturup projeye bağlayın, ardından yeniden yayınlayın.
+
+Blob bağlı olduğunda panel verisi ve fotoğraflar oraya yazılır. Bağlı değilse site çalışır ama panel kayıt yapamaz.
 
 `NEXT_PUBLIC_API_URL` tanımlanırsa ürünler ve siparişler o harici API'den okunur/gönderilir.
 

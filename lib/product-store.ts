@@ -39,13 +39,10 @@ export function addProduct(product: ProductDetails, image: Buffer) {
 /** Ürün bulunamazsa false döner. */
 export async function saveProduct(id: string, change: ProductChanges & Partial<Product>) {
   let found = false;
-  await updateJson<Product[]>(FILE, catalog, (products) =>
-    products.map((product) => {
-      if (product.id !== id) return product;
-      found = true;
-      return { ...product, ...change };
-    })
-  );
+  await updateJson<Product[]>(FILE, catalog, (products) => {
+    found = products.some((product) => product.id === id);
+    return products.map((product) => (product.id === id ? { ...product, ...change } : product));
+  });
   return found;
 }
 

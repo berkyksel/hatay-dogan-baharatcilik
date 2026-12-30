@@ -18,9 +18,8 @@ const sameName = (a: string, b: string) => a.toLocaleLowerCase("tr") === b.toLoc
 export async function addCategory(name: string) {
   let added = false;
   await updateJson(FILE, initial, (categories) => {
-    if (categories.some((category) => sameName(category.name, name))) return categories;
-    added = true;
-    return [...categories, { slug: uniqueSlug(name, categories), name }];
+    added = !categories.some((category) => sameName(category.name, name));
+    return added ? [...categories, { slug: uniqueSlug(name, categories), name }] : categories;
   });
   return added;
 }
@@ -29,9 +28,8 @@ export async function addCategory(name: string) {
 export async function renameCategory(slug: string, name: string) {
   let renamed = false;
   await updateJson(FILE, initial, (categories) => {
-    if (categories.some((category) => category.slug !== slug && sameName(category.name, name))) return categories;
-    renamed = true;
-    return categories.map((category) => (category.slug === slug ? { ...category, name } : category));
+    renamed = !categories.some((category) => category.slug !== slug && sameName(category.name, name));
+    return renamed ? categories.map((category) => (category.slug === slug ? { ...category, name } : category)) : categories;
   });
   return renamed;
 }

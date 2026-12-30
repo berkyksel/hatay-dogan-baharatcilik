@@ -23,7 +23,7 @@ async function asAdmin(change: () => Promise<string | void>): Promise<ActionResu
     if (error) return { error };
   } catch (error) {
     console.error("Panel kaydı başarısız:", error);
-    return { error: "Kaydedilemedi. Sunucunun veri klasörüne yazabildiğini kontrol edin." };
+    return { error: "Kaydedilemedi. Biraz sonra tekrar deneyin; sürerse sunucunun veri deposunu kontrol edin." };
   }
   revalidatePath("/", "layout");
   return { error: null };
