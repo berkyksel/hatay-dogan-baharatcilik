@@ -12,3 +12,14 @@ export type Product = {
   featured: boolean;
 };
 
+
+export type GalleryPhoto = {
+  id: string;
+  src: string;
+  caption: string;
+};
+
+export type Category = {
+  slug: string;
+  name: string;
+};

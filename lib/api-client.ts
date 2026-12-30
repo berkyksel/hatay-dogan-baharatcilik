@@ -1,4 +1,4 @@
-import { products as localProducts } from "@/lib/catalog";
+import { getLocalProducts } from "@/lib/product-store";
 import type { Product } from "@/lib/types";
 
 export class ApiRequestError extends Error {
@@ -28,12 +28,12 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
  */
 export async function getProducts(baseUrl?: string): Promise<Product[]> {
   if (baseUrl) return request<Product[]>(`${baseUrl}/products`);
-  return localProducts;
+  return getLocalProducts();
 }
 
 export async function getProduct(slug: string, baseUrl?: string): Promise<Product> {
   if (baseUrl) return request<Product>(`${baseUrl}/products/${encodeURIComponent(slug)}`);
-  const product = localProducts.find((item) => item.slug === slug);
+  const product = (await getLocalProducts()).find((item) => item.slug === slug);
   if (!product) throw new ApiRequestError("Ürün bulunamadı.", 404);
   return product;
 }

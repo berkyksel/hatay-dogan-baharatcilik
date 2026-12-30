@@ -12,12 +12,24 @@ npm run build    # üretim derlemesi
 
 ## Yapı
 
-- `app/` — sayfalar: ana sayfa, `/urunler`, `/urunler/[slug]`, `/sepet`, `/odeme`, `/hesap`
+- `app/` — sayfalar: ana sayfa, `/urunler`, `/urunler/[slug]`, `/galeri`, `/hikayemiz`, `/iletisim`, `/admin`
 - `app/api/` — `GET /api/products`, `GET /api/products/[slug]`, `POST /api/orders`
-- `lib/catalog.ts` — ürün listesi (fiyat, stok, açıklama burada düzenlenir)
+- `lib/catalog.ts` — ürün listesi (başlangıç verisi; panelden ilk ürün değişikliğinden sonra `data/products.json` geçerli olur)
 - `lib/orders.ts` — sipariş doğrulama ve bellek içi depo (sunucu yeniden başlayınca sıfırlanır)
 - `components/` — sepet (localStorage), ürün kartı, başlık vb.
 - `public/urunler/<slug>.jpg` — ürün fotoğrafları (JPG dışındakiler `lib/catalog.ts` içindeki `imageExtensions`'ta)
+
+## Yönetim paneli
+
+`/admin` adresinden girilir. Galeri fotoğrafları buradan yönetilir; ürünler kategorilere göre eklenir,
+düzenlenir ve silinir. Kategoriler eklenir, yeniden adlandırılır ve silinir (`data/categories.json`; başlangıç listesi `lib/categories.ts`).
+
+1. `.env.example` içindeki `ADMIN_USERNAME`, `ADMIN_PASSWORD` ve `ADMIN_SESSION_SECRET` değerlerini `.env.local` dosyasında
+   (canlıda barındırma hizmetinin ortam değişkenlerinde) tanımlayın. Şifreyi değiştirmek açık oturumları kapatır.
+2. Değişiklikler `data/` klasörüne yazılır (`DATA_DIR` ile değiştirilebilir). Bu klasör git'e girmez; yedeğini alın.
+
+> Sunucuda kalıcı disk gerekir. Vercel gibi sunucusuz ortamlarda dosyalar kalıcı olmadığından panel kayıt yapamaz;
+> orada `lib/store.ts` ve `lib/uploads.ts` bir veritabanı/dosya depolama hizmetine bağlanmalıdır.
 
 `NEXT_PUBLIC_API_URL` tanımlanırsa ürünler ve siparişler o harici API'den okunur/gönderilir.
 

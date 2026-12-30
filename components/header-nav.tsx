@@ -15,6 +15,7 @@ function cx(...classes: Array<string | false | null | undefined>) {
 const links = [
   { href: "/", label: "Ana sayfa" },
   { href: "/urunler", label: "Ürünler" },
+  { href: "/galeri", label: "Galeri" },
   { href: "/hikayemiz", label: "Hikâyemiz" },
   { href: "/iletisim", label: "İletişim" },
 ];

@@ -4,11 +4,11 @@ import { getProducts } from "@/lib/api-client";
 import type { Product } from "@/lib/types";
 import { ProductGrid } from "@/components/product-grid";
 import { ApiError } from "@/components/api-error";
-import { categories } from "@/lib/categories";
+import { getCategories } from "@/lib/category-store";
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<{ category?: string }> }): Promise<Metadata> {
   const { category } = await searchParams;
-  return { title: categories.find((item) => item.slug === category)?.name ?? "Tüm ürünler" };
+  return { title: (await getCategories()).find((item) => item.slug === category)?.name ?? "Tüm ürünler" };
 }
 export const dynamic = "force-dynamic";
 
@@ -18,6 +18,7 @@ export default async function ProductsPage({
   searchParams: Promise<{ category?: string; q?: string }>;
 }) {
   const { category, q } = await searchParams;
+  const categories = await getCategories();
   const query = q?.trim() ?? "";
   let products: Product[] = [];
   let errorMessage: string | null = null;

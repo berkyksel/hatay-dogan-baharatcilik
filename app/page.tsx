@@ -3,11 +3,13 @@ import { getProducts } from "@/lib/api-client";
 import type { Product } from "@/lib/types";
 import { ProductGrid } from "@/components/product-grid";
 import { ApiError } from "@/components/api-error";
-import { categories } from "@/lib/categories";
+import { HomeGallery } from "@/components/home-gallery";
+import { getCategories } from "@/lib/category-store";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+  const categories = await getCategories();
   let products: Product[] = [];
   let errorMessage: string | null = null;
   try {
@@ -47,6 +49,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <HomeGallery />
+
       <section className="bg-white/55 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="mb-9 flex items-end justify-between">
@@ -67,7 +71,7 @@ export default async function HomePage() {
               href={`/urunler?category=${category.slug}`}
               className={`group flex min-h-40 flex-col justify-between rounded-3xl p-6 transition hover:-translate-y-1 ${index === 0 ? "sm:col-span-2" : ""} ${["bg-clay text-white", "bg-olive text-white", "bg-[#e6dcc4] text-ink"][index % 3]}`}
             >
-              <span className="text-xs uppercase tracking-[0.2em] opacity-70">0{index + 1}</span>
+              <span className="text-xs uppercase tracking-[0.2em] opacity-70">{String(index + 1).padStart(2, "0")}</span>
               <span className="flex items-end justify-between gap-3 font-serif text-2xl md:text-3xl">
                 {category.name}
                 <span aria-hidden className="text-xl transition group-hover:translate-x-1">→</span>
