@@ -6,8 +6,6 @@ export type Product = {
   category: string;
   categorySlug: string;
   price: number;
-  compareAtPrice?: number;
-  stock: number;
   imageUrl: string;
   featured: boolean;
 };

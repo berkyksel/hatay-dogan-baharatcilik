@@ -50,20 +50,18 @@ export function ProductRow({ product, categories }: { product: Product; categori
           const formData = new FormData(event.currentTarget);
           run(() => saveProductAction(formData));
         }}
-        className="grid grid-cols-3 items-end gap-3 lg:grid-cols-[minmax(0,1fr)_7rem_7rem_6rem_7rem_15rem]"
+        className="grid grid-cols-2 items-end gap-3 lg:grid-cols-[minmax(0,1fr)_7rem_7rem_15rem]"
       >
         <input type="hidden" name="id" value={product.id} />
-        <div className="col-span-3 flex items-center gap-3 self-center lg:col-span-1">
+        <div className="col-span-2 flex items-center gap-3 self-center lg:col-span-1">
           <Image src={product.imageUrl} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-lg object-cover" />
           <h3 className="min-w-0 font-medium">{product.name}</h3>
         </div>
         <label className={label}>Fiyat (₺)<input name="price" type="number" min="0.01" step="0.01" required defaultValue={product.price} className={input} /></label>
-        <label className={label}>Eski fiyat (₺)<input name="compareAtPrice" type="number" min="0" step="0.01" defaultValue={product.compareAtPrice ?? ""} placeholder="Yok" className={input} /></label>
-        <label className={label}>Stok<input name="stock" type="number" min="0" step="1" required defaultValue={product.stock} className={input} /></label>
-        <label className="col-span-3 flex items-center gap-2 py-2 text-sm lg:col-span-1">
+        <label className="flex items-center gap-2 py-2 text-sm">
           <input name="featured" type="checkbox" defaultChecked={product.featured} className="h-4 w-4 accent-[#5f6841]" /> Öne çıkar
         </label>
-        <div className="col-span-3 flex justify-end gap-2 lg:col-span-1">
+        <div className="col-span-2 flex justify-end gap-2 lg:col-span-1">
           <button disabled={pending} className="rounded-full bg-ink px-4 py-2.5 text-sm text-white transition hover:bg-olive disabled:opacity-60">Kaydet</button>
           <button
             type="button"

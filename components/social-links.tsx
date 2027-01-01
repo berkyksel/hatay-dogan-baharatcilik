@@ -12,13 +12,13 @@ const icons: Record<string, ReactNode> = {
   )
 };
 
-/** Alt bilgideki sosyal medya ikonları; hesaplar `lib/contact.ts` içinden okunur. */
-export function SocialLinks() {
+/** Sosyal medya ikonları; hesaplar `lib/contact.ts` içinden okunur. `compact`: üst şeritteki küçük, çerçevesiz hâli. */
+export function SocialLinks({ compact = false }: { compact?: boolean }) {
   const accounts = socialAccounts.filter((account) => account.url && icons[account.name]);
   if (accounts.length === 0) return null;
 
   return (
-    <ul className="mt-6 flex gap-3">
+    <ul className={compact ? "col-start-3 flex justify-self-end" : "mt-6 flex gap-3"}>
       {accounts.map((account) => (
         <li key={account.name}>
           <a
@@ -27,9 +27,11 @@ export function SocialLinks() {
             rel="noopener noreferrer"
             aria-label={account.name}
             title={account.name}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/75 transition hover:border-clay hover:bg-clay hover:text-white"
+            className={`flex items-center justify-center transition ${
+              compact ? "h-8 w-8 hover:text-white/70" : "h-11 w-11 rounded-full border border-white/15 text-white/75 hover:border-clay hover:bg-clay hover:text-white"
+            }`}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className={compact ? "h-4 w-4" : "h-5 w-5"} fill="none" stroke="currentColor" strokeWidth="2">
               {icons[account.name]}
             </svg>
           </a>

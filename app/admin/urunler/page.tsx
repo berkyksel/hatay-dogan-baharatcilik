@@ -15,7 +15,7 @@ export default async function AdminProductsPage() {
       <AdminHeader active="/admin/urunler" />
       <h1 className="font-serif text-4xl">Ürünler</h1>
       <p className="mb-5 mt-2 max-w-2xl text-sm leading-6 text-ink/65">
-        Ürün eklemek için kategorisindeki “Ürün ekle” düğmesini kullanın; ad, açıklama, fotoğraf ve kategori için “Düzenle”ye basın. Eski fiyat girilen ürün sitede “İndirimde” görünür. Öne çıkarılan ürünlerin listedeki ilk dördü anasayfada gösterilir.
+        Ürün eklemek için kategorisindeki “Ürün ekle” düğmesini kullanın; ad, açıklama, fotoğraf ve kategori için “Düzenle”ye basın. Öne çıkarılan ürünlerin listedeki ilk dördü anasayfada gösterilir.
       </p>
       {process.env.NEXT_PUBLIC_API_URL && (
         <p role="alert" className="mb-6 rounded-2xl bg-white p-5 text-sm">Site ürünleri harici bir API’den okuyor; buradaki değişiklikler sitede görünmez.</p>

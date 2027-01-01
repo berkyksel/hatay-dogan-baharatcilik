@@ -72,22 +72,12 @@ export async function deletePhotoAction(id: string) {
   return asAdmin(() => deletePhoto(String(id)));
 }
 
-/** Fiyat, stok ve öne çıkarma alanlarını ya da hata mesajını döndürür. */
+/** Fiyat ve öne çıkarma alanlarını ya da hata mesajını döndürür. */
 function readProductChanges(formData: FormData): ProductChanges | string {
   const price = Number(text(formData, "price"));
   if (!(price > 0 && price <= 1_000_000)) return "Geçerli bir fiyat girin.";
 
-  const compareText = text(formData, "compareAtPrice");
-  const compareAtPrice = compareText ? Number(compareText) : undefined;
-  if (compareAtPrice !== undefined && !(compareAtPrice > price && compareAtPrice <= 1_000_000)) {
-    return "Eski fiyat, satış fiyatından yüksek olmalı.";
-  }
-
-  const stockText = text(formData, "stock");
-  const stock = Number(stockText);
-  if (!stockText || !Number.isInteger(stock) || stock < 0 || stock > 1_000_000) return "Stok 0 veya daha büyük bir tam sayı olmalı.";
-
-  return { price, compareAtPrice, stock, featured: formData.get("featured") === "on" };
+  return { price, featured: formData.get("featured") === "on" };
 }
 
 /** Ürün formundaki tüm bilgileri ya da hata mesajını döndürür. */

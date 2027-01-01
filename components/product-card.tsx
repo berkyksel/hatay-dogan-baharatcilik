@@ -15,16 +15,12 @@ export function ProductCard({ product }: { product: Product }) {
           unoptimized={product.imageUrl.endsWith(".svg")}
           className="object-cover transition duration-500 group-hover:scale-105"
         />
-        {product.compareAtPrice && <span className="absolute left-3 top-3 rounded-full bg-cream px-3 py-1 text-[11px] font-medium text-clay">İNDİRİMDE</span>}
       </Link>
       <div className="pt-4">
         <div>
           <p className="text-xs uppercase tracking-[0.12em] text-olive">{product.category}</p>
           <Link href={`/urunler/${product.slug}`} className="mt-1 block font-medium hover:text-clay">{product.name}</Link>
-          <div className="mt-2 flex items-center gap-2">
-            <span className="font-semibold">{formatPrice(product.price)}</span>
-            {product.compareAtPrice && <span className="text-sm text-ink/45 line-through">{formatPrice(product.compareAtPrice)}</span>}
-          </div>
+          <p className="mt-2 font-semibold">{formatPrice(product.price)}</p>
         </div>
       </div>
     </article>

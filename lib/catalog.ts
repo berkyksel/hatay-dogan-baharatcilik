@@ -17,7 +17,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın olgun domateslerinden geleneksel yöntemlerle hazırlanan ev yapımı domates salçası. Yoğun kıvamı ve doğal aromasıyla yemeklerinize gerçek domates lezzeti katar.",
     categorySlug: "salcalar",
     price: 150,
-    stock: 40,
     featured: false
   },
   {
@@ -27,7 +26,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın taze kırmızı biberlerinden geleneksel yöntemlerle hazırlanan ev yapımı biber salçası. Acı ve tatlı seçenekleriyle yemeklerinize yoğun biber aroması kazandırır.",
     categorySlug: "salcalar",
     price: 200,
-    stock: 40,
     featured: true
   },
   {
@@ -37,7 +35,6 @@ const entries: CatalogEntry[] = [
       "Hatay Altınözü zeytinlerinden elde edilen zeytinyağı. Kendine özgü aromasıyla kahvaltılarda, salatalarda ve yemeklerde kullanılabilir.",
     categorySlug: "zeytin-ve-zeytinyaglari",
     price: 400,
-    stock: 30,
     featured: true
   },
   {
@@ -47,7 +44,6 @@ const entries: CatalogEntry[] = [
       "Özenle seçilmiş yeşil zeytinlerden hazırlanan çekirdeksiz zeytin. Pratik tüketimiyle kahvaltı ve meze sofraları için idealdir.",
     categorySlug: "zeytin-ve-zeytinyaglari",
     price: 350,
-    stock: 30,
     featured: false
   },
   {
@@ -57,7 +53,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın yöresel Halhalı zeytinlerinden geleneksel yöntemlerle hazırlanan yeşil zeytin. Kendine özgü aromasıyla yöresel kahvaltı sofralarının vazgeçilmezidir.",
     categorySlug: "zeytin-ve-zeytinyaglari",
     price: 350,
-    stock: 30,
     featured: false
   },
   {
@@ -67,7 +62,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın köylerinden özenle seçilen siyah zeytinler, geleneksel yöntemlerle hazırlanır. Kahvaltılarda ve yemeklerin yanında tüketilebilir.",
     categorySlug: "zeytin-ve-zeytinyaglari",
     price: 250,
-    stock: 30,
     featured: false
   },
   {
@@ -77,7 +71,6 @@ const entries: CatalogEntry[] = [
       "Hatay narlarından geleneksel yöntemlerle kaynatılarak hazırlanan nar ekşisi. Yoğun kıvamı ve belirgin ekşi aromasıyla salata, kısır ve mezelerde kullanılır.",
     categorySlug: "soslar-ve-eksiler",
     price: 400,
-    stock: 35,
     featured: true
   },
   {
@@ -87,7 +80,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın dağlarından toplanan kekiklerin salamura yöntemiyle hazırlanmış hâli. Zeytinyağıyla birlikte kahvaltılarda, salatalarda ve mezelerde tüketilebilir.",
     categorySlug: "soslar-ve-eksiler",
     price: 250,
-    stock: 25,
     featured: false
   },
   {
@@ -97,7 +89,6 @@ const entries: CatalogEntry[] = [
       "Susamların öğütülmesiyle elde edilen yoğun kıvamlı tahin. Kahvaltılarda pekmezle birlikte veya tatlı tariflerinde kullanılabilir.",
     categorySlug: "soslar-ve-eksiler",
     price: 250,
-    stock: 40,
     featured: false
   },
   {
@@ -107,7 +98,6 @@ const entries: CatalogEntry[] = [
       "Kendine özgü ekşi aromasıyla sumak; salatalarda, kebaplarda, mezelerde ve yöresel yemeklerde kullanılır.",
     categorySlug: "baharatlar",
     price: 500,
-    stock: 50,
     featured: false
   },
   {
@@ -117,7 +107,6 @@ const entries: CatalogEntry[] = [
       "Kendine has rengi, aroması ve hafif isli lezzetiyle isot biberi. Et yemeklerinde, çorbalarda ve soslarda kullanılabilir.",
     categorySlug: "baharatlar",
     price: 500,
-    stock: 28,
     featured: true
   },
   {
@@ -127,7 +116,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın Samandağ ilçesine özgü çok acı pul biber. Keskin acılığı ve yoğun aromasıyla yemeklerine belirgin acılık katmak isteyenler için idealdir.",
     categorySlug: "baharatlar",
     price: 500,
-    stock: 42,
     featured: true
   },
   {
@@ -137,7 +125,6 @@ const entries: CatalogEntry[] = [
       "Hatay köylerinin geleneksel lezzetlerinden köy tereyağı. Kahvaltılarda, hamur işlerinde ve yemeklerde kullanılabilir.",
     categorySlug: "sut-urunleri",
     price: 600,
-    stock: 20,
     featured: false
   },
   {
@@ -147,7 +134,6 @@ const entries: CatalogEntry[] = [
       "Geleneksel örgü şekliyle hazırlanan Hatay yöresel peyniri. Kendine özgü dokusu ve lezzetiyle kahvaltı sofralarına eşlik eder.",
     categorySlug: "sut-urunleri",
     price: 400,
-    stock: 20,
     featured: false
   },
   {
@@ -157,7 +143,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın yöresel peynir çeşitlerinden lavaş peyniri. Kahvaltılarda ve çeşitli yöresel tariflerde tüketilebilir.",
     categorySlug: "sut-urunleri",
     price: 400,
-    stock: 20,
     featured: false
   },
   {
@@ -167,7 +152,6 @@ const entries: CatalogEntry[] = [
       "Lif lif ayrılabilen yapısıyla öne çıkan ip peyniri. Kahvaltılarda ve atıştırmalıklarda tercih edilebilir.",
     categorySlug: "sut-urunleri",
     price: 400,
-    stock: 20,
     featured: false
   },
   {
@@ -177,7 +161,6 @@ const entries: CatalogEntry[] = [
       "Çörek otunun kendine özgü aromasıyla zenginleşen yöresel peynir. Kahvaltı ve meze sofraları için lezzetli bir seçenektir.",
     categorySlug: "sut-urunleri",
     price: 400,
-    stock: 20,
     featured: false
   },
   {
@@ -187,7 +170,6 @@ const entries: CatalogEntry[] = [
       "Kızartıldığında dışı kızaran, içi yumuşak kalan özel peynir çeşidi. Kahvaltılarda ve sıcak atıştırmalıklarda tüketilebilir.",
     categorySlug: "sut-urunleri",
     price: 400,
-    stock: 20,
     featured: false
   },
   {
@@ -197,7 +179,6 @@ const entries: CatalogEntry[] = [
       "Lifli ve kolay ayrılabilen yapısıyla öne çıkan dil peyniri. Kahvaltılarda, tostlarda ve çeşitli tariflerde kullanılabilir.",
     categorySlug: "sut-urunleri",
     price: 400,
-    stock: 20,
     featured: false
   },
   {
@@ -207,7 +188,6 @@ const entries: CatalogEntry[] = [
       "Hatay mutfağının geleneksel lezzetlerinden tuzlu yoğurt. Kendine özgü ekşi ve tuzlu aromasıyla çorbalarda, mezelerde ve yöresel yemeklerde kullanılır.",
     categorySlug: "sut-urunleri",
     price: 300,
-    stock: 20,
     featured: false
   },
   {
@@ -217,7 +197,6 @@ const entries: CatalogEntry[] = [
       "Hatay'a özgü geleneksel sürk peyniri. Baharatlı aroması ve kendine has lezzetiyle kahvaltılarda ve mezelerde tüketilir.",
     categorySlug: "sut-urunleri",
     price: 50,
-    stock: 20,
     featured: true
   },
   {
@@ -227,7 +206,6 @@ const entries: CatalogEntry[] = [
       "Hatay güneşinde kurutulan domatesler, yoğun aromasıyla yemeklere ve salatalara lezzet katar. Kahvaltılarda ve çeşitli tariflerde kullanılabilir.",
     categorySlug: "kurutulmus-sebzeler",
     price: 400,
-    stock: 30,
     featured: false
   },
   {
@@ -237,7 +215,6 @@ const entries: CatalogEntry[] = [
       "Özenle kurutulmuş acı ve tatlı biber çeşitleri. Dolma ve yöresel yemeklerde kullanıma uygundur.",
     categorySlug: "kurutulmus-sebzeler",
     price: 300,
-    stock: 30,
     featured: false
   },
   {
@@ -247,7 +224,6 @@ const entries: CatalogEntry[] = [
       "Geleneksel yöntemlerle kurutulan patlıcanlar, özellikle yöresel kuru dolma tarifleri için tercih edilir. Bir bağ içerisinde 50 adet bulunmaktadır.",
     categorySlug: "kurutulmus-sebzeler",
     price: 300,
-    stock: 25,
     featured: false
   },
   {
@@ -257,7 +233,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın geleneksel kömbesi, ceviz içi ve yöresel baharatlarla hazırlanır. Taş fırında pişirilen kömbe, çay ve kahve saatlerine eşlik eder.",
     categorySlug: "yoresel-hamur-isleri",
     price: 350,
-    stock: 20,
     featured: true
   },
   {
@@ -267,7 +242,6 @@ const entries: CatalogEntry[] = [
       "Geleneksel Hatay kömbesinin hurmalı çeşidi. Kendine özgü aroması ve tatlı iç harcıyla çay saatleri için ideal bir yöresel lezzettir.",
     categorySlug: "yoresel-hamur-isleri",
     price: 350,
-    stock: 20,
     featured: false
   },
   {
@@ -277,7 +251,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın geleneksel tarifine göre özel baharat karışımıyla hazırlanan sade kömbe. Kıtır dokusuyla çay ve kahvenin yanında tüketilebilir.",
     categorySlug: "yoresel-hamur-isleri",
     price: 300,
-    stock: 20,
     featured: false
   },
   {
@@ -287,7 +260,6 @@ const entries: CatalogEntry[] = [
       "Hatay mutfağına özgü külçe, yağlı hamuru ve kendine has lezzetiyle geleneksel bir hamur işidir. Kahvaltılarda ve ara öğünlerde tercih edilir.",
     categorySlug: "yoresel-hamur-isleri",
     price: 50,
-    stock: 20,
     featured: false
   },
   {
@@ -297,7 +269,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın meşhur biberli ekmeği, özel baharatlı biber karışımıyla hazırlanır. Yöresel lezzetiyle kahvaltılarda ve ara öğünlerde tüketilebilir.",
     categorySlug: "yoresel-hamur-isleri",
     price: 50,
-    stock: 25,
     featured: false
   },
   {
@@ -307,7 +278,6 @@ const entries: CatalogEntry[] = [
       "Özenle seçilen cevizlerin geleneksel yöntemlerle hazırlanmasıyla elde edilen yöresel reçel. Kendine özgü aromasıyla kahvaltı sofralarına farklı bir lezzet katar.",
     categorySlug: "recel-ve-yoresel-tatlilar",
     price: 400,
-    stock: 20,
     featured: false
   },
   {
@@ -317,7 +287,6 @@ const entries: CatalogEntry[] = [
       "Hatay'ın turunç kabuklarından geleneksel yöntemlerle hazırlanan reçel. Kendine has aroması ve dengeli tatlı-ekşi lezzetiyle kahvaltılarda tercih edilir.",
     categorySlug: "recel-ve-yoresel-tatlilar",
     price: 400,
-    stock: 20,
     featured: false
   },
   {
@@ -327,7 +296,6 @@ const entries: CatalogEntry[] = [
       "Geleneksel yöntemlerle hazırlanan Hatay usulü çıtır kabak tatlısı. Şerbetli yapısı ve kendine özgü dokusuyla yöresel tatlı severler için lezzetli bir seçenektir.",
     categorySlug: "recel-ve-yoresel-tatlilar",
     price: 300,
-    stock: 20,
     featured: false
   },
   {
@@ -337,7 +305,6 @@ const entries: CatalogEntry[] = [
       "Ceviz ve pekmezle hazırlanan geleneksel yöresel sucuk. Yoğun cevizli lezzetiyle kahvaltılarda ve çay saatlerinde tüketilebilir.",
     categorySlug: "recel-ve-yoresel-tatlilar",
     price: 400,
-    stock: 20,
     featured: true
   },
   {
@@ -347,7 +314,6 @@ const entries: CatalogEntry[] = [
       "Üzümlerden geleneksel yöntemlerle hazırlanan sıvı üzüm pekmezi. Kahvaltılarda, tahinle birlikte ve tatlı tariflerinde kullanılabilir.",
     categorySlug: "pekmezler",
     price: 300,
-    stock: 30,
     featured: false
   },
   {
@@ -357,7 +323,6 @@ const entries: CatalogEntry[] = [
       "Keçiboynuzundan elde edilen yoğun kıvamlı harnup pekmezi. Kendine özgü aromasıyla kahvaltılarda, tahinle birlikte veya tatlı tariflerinde tüketilebilir.",
     categorySlug: "pekmezler",
     price: 300,
-    stock: 30,
     featured: false
   }
 ];

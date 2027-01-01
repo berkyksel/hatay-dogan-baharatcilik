@@ -55,15 +55,13 @@ export function ProductForm({ categorySlug, categories, product, onSaved, onCanc
       <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
         <label className={`${label} col-span-2 md:col-span-3`}>Ürün adı<input name="name" required maxLength={100} autoFocus defaultValue={product?.name} className={input} /></label>
         <label className={`${label} col-span-2 md:col-span-3`}>Açıklama<textarea name="description" required maxLength={1000} rows={3} defaultValue={product?.description} className={input} /></label>
-        <label className={`${label} col-span-2 md:col-span-3`}>
+        <label className={`${label} col-span-2`}>
           Kategori
           <select name="categorySlug" defaultValue={categorySlug} className={input}>
             {categories.map((category) => <option key={category.slug} value={category.slug}>{category.name}</option>)}
           </select>
         </label>
-        <label className={label}>Fiyat (₺)<input name="price" type="number" min="0.01" step="0.01" required defaultValue={product?.price} className={input} /></label>
-        <label className={label}>Eski fiyat (₺)<input name="compareAtPrice" type="number" min="0" step="0.01" placeholder="Yok" defaultValue={product?.compareAtPrice} className={input} /></label>
-        <label className={label}>Stok<input name="stock" type="number" min="0" step="1" required defaultValue={product?.stock} className={input} /></label>
+        <label className={`${label} col-span-2 md:col-span-1`}>Fiyat (₺)<input name="price" type="number" min="0.01" step="0.01" required defaultValue={product?.price} className={input} /></label>
         <label className={`${label} col-span-2 md:col-span-3`}>{product ? "Yeni fotoğraf (seçmezseniz mevcut fotoğraf kalır)" : "Fotoğraf"}<input name="photo" type="file" accept="image/*" required={!product} className={input} /></label>
       </div>
       <label className="mt-4 flex items-center gap-2 text-sm">

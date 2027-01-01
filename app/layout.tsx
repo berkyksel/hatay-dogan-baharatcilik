@@ -21,8 +21,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="tr">
       <body>
         <SiteOnly>
-          <div className="bg-ink px-4 py-2 text-center text-xs tracking-wide text-white">
-            Türkiye'nin her yerine kargo imkânı
+          <div className="bg-ink text-white">
+            <div className="mx-auto grid max-w-7xl grid-cols-[5.5rem_1fr_5.5rem] items-center gap-2 px-4 py-1 text-[11px] sm:grid-cols-[1fr_auto_1fr] sm:text-xs sm:tracking-wide md:px-8">
+              <a href={`tel:${phoneHref(contact.phone)}`} aria-label={`Telefon: ${contact.phone}`} className="justify-self-start whitespace-nowrap py-2 transition hover:text-white/70">
+                {contact.phone}
+              </a>
+              <p className="text-center">Türkiye'nin her yerine kargo imkânımız vardır.</p>
+              <SocialLinks compact />
+            </div>
           </div>
           <SiteHeader />
         </SiteOnly>
@@ -38,7 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   </Link>
                   <p className="mt-3 max-w-sm text-sm leading-6 text-white/60">Antakya Uzun Çarşı'dan sofranıza; 1987'den beri aynı özen, aynı lezzet.</p>
                   <p className="mt-6 inline-flex rounded-full border border-white/15 px-4 py-2 text-xs text-white/75">
-                    Türkiye'nin her yerine kargo imkânı
+                    Türkiye'nin her yerine kargo imkânımız vardır.
                   </p>
                   <SocialLinks />
                 </div>

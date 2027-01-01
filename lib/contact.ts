@@ -1,5 +1,5 @@
 /**
- * İşletmenin iletişim bilgileri. İletişim sayfası ve alt bilgi buradan okur.
+ * İşletmenin iletişim bilgileri. Üst şerit, iletişim sayfası ve alt bilgi buradan okur.
  */
 export const contact = {
   address: ["Haraparası Mah. İzzet Güçlü Cad. No:1.1/Tic15 SP1 1.Blok", "Merkez Antakya / HATAY"],
@@ -14,8 +14,8 @@ export const contact = {
 
 /** Sosyal medya hesapları. `url` boş bırakılan hesap sitede gösterilmez. */
 export const socialAccounts: { name: string; url: string }[] = [
-  { name: "Facebook", url: "https://www.facebook.com/doganbaharat" },
-  { name: "Instagram", url: "https://www.instagram.com/doganbaharatcilik/" }
+  { name: "Instagram", url: "https://www.instagram.com/doganbaharatcilik/" },
+  { name: "Facebook", url: "https://www.facebook.com/doganbaharat" }
 ];
 
 /** "+90 326 000 00 00" → "+903260000000" (tel: / wa.me bağlantıları için) */

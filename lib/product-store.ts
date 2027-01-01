@@ -9,7 +9,7 @@ import { removeUpload, withUpload } from "@/lib/uploads";
 
 const FILE = "products.json";
 
-export type ProductChanges = Pick<Product, "price" | "compareAtPrice" | "stock" | "featured">;
+export type ProductChanges = Pick<Product, "price" | "featured">;
 export type ProductDetails = ProductChanges & Pick<Product, "name" | "description" | "category" | "categorySlug">;
 
 /** Panelde ilk değişiklik yapılana kadar `lib/catalog.ts`, sonrasında kaydedilen tam liste geçerlidir. */
